@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>学 Học Tiếng Trung mỗi ngày</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f0e4;--card:#fffaf0;--ink:#1d1a16;--mut:#7a7164;--red:#c8302b;--jade:#2f7d5b;--line:#e2d8c3;--gold:#b8892b}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#17140f;--card:#211d16;--ink:#f1e9d8;--mut:#a39880;--red:#e0524c;--jade:#4fb083;--line:#383124;--gold:#d9aa4a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;padding-bottom:84px}
+.han{font-family:'Noto Serif SC','Songti SC','SimSun',serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;max-width:760px;margin:auto}
+.seal{background:var(--red);color:#fff;width:38px;height:38px;display:grid;place-items:center;border-radius:6px;font-size:22px;font-weight:900;transform:rotate(-4deg)}
+header b{font-size:17px}header small{display:block;color:var(--mut);font-size:12px}
+.stat{margin-left:auto;text-align:right;font-weight:700}.stat span{color:var(--red)}
+main{max-width:760px;margin:auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h2{margin:0 0 6px;font-size:19px}h3{margin:14px 0 4px;font-size:15px}p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.hero{text-align:center;padding:26px 18px;position:relative;overflow:hidden}
+.hero .big{font-size:96px;line-height:1;color:var(--red);font-weight:900}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--red);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.jade{background:var(--jade)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--jade)}
+.w{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}.w:first-of-type{border-top:0}
+.w .h{font-size:30px;min-width:76px}.w .p{color:var(--red);font-weight:700}
+.spk{background:none;border:1.5px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--ink);margin-left:auto;flex:none}
+.ph{border-left:4px solid var(--line);padding-left:14px;margin:16px 0}.ph.on{border-color:var(--red)}.ph.done{border-color:var(--jade)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}
+.dot{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;cursor:pointer;background:var(--card);color:var(--ink);font-family:inherit}
+.dot.d{background:var(--jade);color:#fff;border-color:var(--jade)}.dot.n{border-color:var(--red);color:var(--red)}
+.fc{min-height:230px;display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none}
+.fc .h{font-size:84px;line-height:1.1}.fc .p{font-size:26px;color:var(--red);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.tab{flex:1;max-width:150px;background:none;border:0;padding:11px 4px;font:inherit;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}.tab b{display:block;font-size:20px;font-family:'Noto Serif SC',serif}
+.tab[aria-selected=true]{color:var(--red)}
+textarea,input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px}
+textarea{min-height:110px;font-family:monospace;font-size:12px}
+.tone{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}.tone button{padding:10px 2px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.tone b{display:block;font-size:22px;color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style></head><body>
+<header><div class="seal han">学</div><div><b>Học Tiếng Trung</b><small>Mỗi ngày một chút, đi xa thật xa</small></div><div class="stat">🔥 <span id="sk">0</span> ngày</div></header>
+<main id="m"></main>
+<nav role="tablist"><button class="tab" role="tab" data-v="today"><b>今</b>Hôm nay</button><button class="tab" role="tab" data-v="road"><b>路</b>Lộ trình</button><button class="tab" role="tab" data-v="rev"><b>复</b>Ôn tập</button><button class="tab" role="tab" data-v="write"><b>写</b>Viết</button><button class="tab" role="tab" data-v="set"><b>云</b>Đồng bộ</button></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== 1. LỘ TRÌNH (thêm bài mới bằng cách nối vào mảng LESSONS) =====
+ Bài chữ: {t, ph, tx:'HTML'}   Bài từ vựng: {t, ph, w:[[hán,pinyin,nghĩa]...], s:[câu,pinyin,dịch]} */
+var PHASES=[
+ {id:0,n:'Phát âm & pinyin',d:'Tuần 1–2',g:'Đọc đúng pinyin, 4 thanh điệu, nghe phân biệt âm'},
+ {id:1,n:'HSK 1 – Nền tảng',d:'Tháng 1–3',g:'150 từ, câu đơn giản: chào hỏi, giới thiệu, số đếm, ăn uống'},
+ {id:2,n:'HSK 2 – Giao tiếp cơ bản',d:'Tháng 4–6',g:'300 từ, hỏi đường, mua sắm, thời gian, bắt đầu viết chữ Hán'},
+ {id:3,n:'HSK 3 – Tự tin hơn',d:'Tháng 7–12',g:'600 từ, đoạn hội thoại ngắn, ngữ pháp 把/被/比'},
+ {id:4,n:'HSK 4 – Trung cấp',d:'Năm thứ 2',g:'1200 từ, đọc bài ngắn, xem phim phụ đề tiếng Trung'}];
+var LESSONS=[
+ {t:'Bốn thanh điệu',ph:0,tx:'<p>Tiếng Trung có <b>4 thanh + thanh nhẹ</b>. Người Việt có lợi thế vì tiếng Việt cũng có thanh điệu.</p><div class=tone id=tn></div><p class=mut>Thanh 1 cao đều (như không dấu), thanh 2 lên (như sắc), thanh 3 xuống rồi lên (như hỏi), thanh 4 đổ mạnh (như nặng ngắn), thanh nhẹ đọc lướt.</p>'},
+ {t:'Vận mẫu đơn: a o e i u ü',ph:0,tx:'<p><b>a</b> như “a”; <b>o</b> như “ô” kéo tròn môi; <b>e</b> như “ưa” (âm ơ trung); <b>i</b> như “i”; <b>u</b> như “u”; <b>ü</b> như “uy” nhưng giữ môi tròn, lưỡi như đọc “i”.</p><p>Luyện: <span class=han>mā má mǎ mà · nǐ · lǜ · nǚ</span></p>'},
+ {t:'Thanh mẫu b p m f d t n l',ph:0,tx:'<p><b>b/p</b> khác nhau ở hơi bật (p bật hơi mạnh); <b>d/t</b> tương tự. <b>m f n l</b> gần giống tiếng Việt.</p><p>Luyện: <span class=han>bā pā · dà tà · nǐ lì · mǎ fā</span></p>'},
+ {t:'Thanh mẫu g k h j q x',ph:0,tx:'<p><b>g/k</b> như “c/kh” bật hơi; <b>h</b> như “h” hơi sâu họng. <b>j q x</b> lưỡi bẹt sát vòm: j ~ “chi”, q ~ “chi” bật hơi, x ~ “xi” (đọc nhẹ).</p><p>Luyện: <span class=han>gē kē hē · jī qī xī</span></p>'},
+ {t:'Âm uốn lưỡi zh ch sh r & z c s',ph:0,tx:'<p><b>zh ch sh r</b>: cong đầu lưỡi lên vòm. <b>z c s</b>: đầu lưỡi chạm răng, giống “tư/xư/sư”.</p><p>Luyện: <span class=han>zhī zī · chī cī · shī sī · rì</span></p>'},
+ {t:'Quy tắc biến điệu & chính tả',ph:0,tx:'<p>Hai thanh 3 đứng liền: chữ trước đọc thành thanh 2 (<span class=han>nǐ hǎo → ní hǎo</span>). <b>不 bù</b> đọc <b>bú</b> trước thanh 4 (<span class=han>bú shì</span>). <b>一 yī</b> đổi thành <b>yí</b> trước thanh 4.</p><p>i-u-ü: <b>iu</b> = iou, <b>ui</b> = uei; “y/w” thay i/u đứng đầu âm tiết.</p>'},
+ {t:'Ôn tập phát âm',ph:0,tx:'<p>Nghe và đọc to từng âm tiết, ghi âm lại giọng mình và so sánh với giọng máy.</p><div class=tone id=tn></div><p class=han style="font-size:22px">妈 麻 马 骂 · 八 拔 把 爸 · 书 熟 属 树</p>'},
+ {t:'Chào hỏi',ph:1,w:[['你好','nǐ hǎo','xin chào'],['谢谢','xièxie','cảm ơn'],['再见','zàijiàn','tạm biệt'],['对不起','duìbuqǐ','xin lỗi'],['没关系','méi guānxi','không sao']],s:['你好！','Nǐ hǎo!','Xin chào!']},
+ {t:'Đại từ nhân xưng',ph:1,w:[['我','wǒ','tôi'],['你','nǐ','bạn'],['他','tā','anh ấy'],['她','tā','cô ấy'],['我们','wǒmen','chúng tôi']],s:['我是学生。','Wǒ shì xuésheng.','Tôi là học sinh.']},
+ {t:'是 – 不 – 吗',ph:1,w:[['是','shì','là'],['不','bù','không'],['的','de','của'],['吗','ma','không? (hỏi)'],['好','hǎo','tốt']],s:['你好吗？','Nǐ hǎo ma?','Bạn khỏe không?']},
+ {t:'Số 1–5',ph:1,w:[['一','yī','một'],['二','èr','hai'],['三','sān','ba'],['四','sì','bốn'],['五','wǔ','năm']],s:['我有三个朋友。','Wǒ yǒu sān gè péngyou.','Tôi có ba người bạn.']},
+ {t:'Số 6–10',ph:1,w:[['六','liù','sáu'],['七','qī','bảy'],['八','bā','tám'],['九','jiǔ','chín'],['十','shí','mười']],s:['十个人。','Shí gè rén.','Mười người.']},
+ {t:'Người & quốc gia',ph:1,w:[['人','rén','người'],['中国','Zhōngguó','Trung Quốc'],['越南','Yuènán','Việt Nam'],['老师','lǎoshī','giáo viên'],['学生','xuésheng','học sinh']],s:['我是越南人。','Wǒ shì Yuènán rén.','Tôi là người Việt Nam.']},
+ {t:'Gia đình & tên',ph:1,w:[['爸爸','bàba','bố'],['妈妈','māma','mẹ'],['朋友','péngyou','bạn bè'],['名字','míngzi','tên'],['叫','jiào','tên là, gọi']],s:['我叫明。','Wǒ jiào Míng.','Tôi tên là Minh.']},
+ {t:'Ăn uống',ph:1,w:[['吃','chī','ăn'],['喝','hē','uống'],['水','shuǐ','nước'],['茶','chá','trà'],['米饭','mǐfàn','cơm']],s:['我喝茶。','Wǒ hē chá.','Tôi uống trà.']},
+ {t:'Muốn – Có',ph:1,w:[['想','xiǎng','muốn, nhớ'],['要','yào','cần, muốn'],['有','yǒu','có'],['没有','méiyǒu','không có'],['钱','qián','tiền']],s:['我没有钱。','Wǒ méiyǒu qián.','Tôi không có tiền.']},
+ {t:'Thời gian',ph:1,w:[['今天','jīntiān','hôm nay'],['明天','míngtiān','ngày mai'],['昨天','zuótiān','hôm qua'],['现在','xiànzài','bây giờ'],['年','nián','năm']],s:['明天见！','Míngtiān jiàn!','Mai gặp!']},
+ {t:'Đi – Đến – Ở',ph:1,w:[['去','qù','đi'],['来','lái','đến'],['在','zài','ở, tại'],['这','zhè','này'],['那','nà','kia']],s:['我在这儿。','Wǒ zài zhèr.','Tôi ở đây.']},
+ {t:'Học tiếng Hán',ph:1,w:[['学习','xuéxí','học'],['汉语','Hànyǔ','tiếng Hán'],['说','shuō','nói'],['看','kàn','xem, nhìn'],['听','tīng','nghe']],s:['我学习汉语。','Wǒ xuéxí Hànyǔ.','Tôi học tiếng Hán.']},
+ {t:'Tính từ cơ bản',ph:1,w:[['大','dà','to'],['小','xiǎo','nhỏ'],['多','duō','nhiều'],['少','shǎo','ít'],['很','hěn','rất']],s:['我很好。','Wǒ hěn hǎo.','Tôi rất khỏe.']},
+ {t:'Anh chị em',ph:1,w:[['哥哥','gēge','anh trai'],['姐姐','jiějie','chị gái'],['弟弟','dìdi','em trai'],['妹妹','mèimei','em gái'],['孩子','háizi','con, trẻ em']],s:['她是我姐姐。','Tā shì wǒ jiějie.','Cô ấy là chị tôi.']},
+ {t:'Địa điểm',ph:1,w:[['家','jiā','nhà'],['学校','xuéxiào','trường học'],['医院','yīyuàn','bệnh viện'],['商店','shāngdiàn','cửa hàng'],['北京','Běijīng','Bắc Kinh']],s:['我去学校。','Wǒ qù xuéxiào.','Tôi đến trường.']},
+ {t:'Hành động hằng ngày',ph:1,w:[['买','mǎi','mua'],['做','zuò','làm'],['工作','gōngzuò','làm việc'],['住','zhù','sống, ở'],['睡觉','shuìjiào','ngủ']],s:['我在家工作。','Wǒ zài jiā gōngzuò.','Tôi làm việc ở nhà.']},
+ {t:'Từ để hỏi',ph:1,w:[['什么','shénme','cái gì'],['谁','shéi','ai'],['哪','nǎ','nào'],['几','jǐ','mấy'],['怎么','zěnme','thế nào']],s:['你叫什么名字？','Nǐ jiào shénme míngzi?','Bạn tên là gì?']},
+ {t:'Thời tiết & sở thích',ph:1,w:[['天气','tiānqì','thời tiết'],['热','rè','nóng'],['冷','lěng','lạnh'],['喜欢','xǐhuan','thích'],['爱','ài','yêu']],s:['我喜欢喝茶。','Wǒ xǐhuan hē chá.','Tôi thích uống trà.']}
+];
+/* ===== 2. TRẠNG THÁI ===== */
+var KEY='hoctrung.v1',IV=[0,1,2,4,8,16,32,64];
+var S=load();
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(s,n){var d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return s}catch(e){}return{done:[],cards:{},days:{},updatedAt:0,start:today()}}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+function streak(){var n=0,d=today();if(!S.days[d])d=addDays(d,-1);while(S.days[d]){n++;d=addDays(d,-1)}return n}
+function mark(){S.days[today()]=(S.days[today()]||0)+1}
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function dueCards(){var t=today();return Object.keys(S.cards).filter(function(k){return S.cards[k].due<=t})}
+function nextIdx(){for(var i=0;i<LESSONS.length;i++)if(S.done.indexOf(i)<0)return i;return -1}
+/* ===== 3. GIAO DIỆN ===== */
+var view='today',M=document.getElementById('m');
+function $(h){var d=document.createElement('div');d.innerHTML=h;return d}
+function render(){
+ document.getElementById('sk').textContent=streak();
+ document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===view)});
+ M.innerHTML='';M.appendChild($({today:vToday,road:vRoad,rev:vRev,write:vWrite,set:vSet}[view]()));
+ document.querySelectorAll('#tn').forEach(function(el){el.innerHTML=[['mā','1 ¯','妈'],['má','2 ˊ','麻'],['mǎ','3 ˇ','马'],['mà','4 ˋ','骂'],['ma','nhẹ','吗']].map(function(t){return '<button data-s="'+t[2]+'"><b>'+t[0]+'</b><small>'+t[1]+'</small></button>'}).join('')});
+ M.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){speak(b.dataset.s)}});
+if(view==='write')initWriter();
+}
+function wordRow(w){return '<div class="w"><div class="h han">'+w[0]+'</div><div><div class="p">'+w[1]+'</div><div>'+w[2]+'</div></div><button class="spk" aria-label="Nghe" data-s="'+w[0]+'">🔊</button></div>'}
+function vToday(){
+ var i=nextIdx(),dueN=dueCards().length,pct=Math.round(S.done.length/LESSONS.length*100),h='';
+ h+='<div class="card hero"><div class="big han">学</div><p class="mut">Hôm nay chỉ cần 15 phút</p><div class="bar"><i style="width:'+pct+'%"></i></div><p class="mut">'+S.done.length+'/'+LESSONS.length+' bài hiện có · '+Object.keys(S.cards).length+' từ đã học</p></div>';
+ h+='<div class="card"><h2>① Ôn từ cũ <span class="chip">'+dueN+' thẻ</span></h2><p class="mut">5 phút. Ôn trước khi học mới để nhớ lâu.</p><button class="btn alt" data-go="rev">'+(dueN?'Bắt đầu ôn':'Chưa có thẻ cần ôn')+'</button></div>';
+ if(i<0)return h+'<div class="card"><h2>🎉 Bạn đã học hết nội dung hiện có</h2><p class="mut">Hãy thêm bài mới vào mảng LESSONS trong mã nguồn để đi tiếp lên HSK 2.</p></div>';
+ var L=LESSONS[i];
+ h+='<div class="card"><h2>② Bài '+(i+1)+': '+L.t+'</h2><span class="chip">'+PHASES[L.ph].n+'</span>';
+ if(L.tx)h+=L.tx;else{h+=L.w.map(wordRow).join('')+'<h3>Câu mẫu</h3><div class="w"><div class="h han" style="font-size:22px;min-width:0">'+L.s[0]+'</div><div><div class="p">'+L.s[1]+'</div><div>'+L.s[2]+'</div></div><button class="spk" data-s="'+L.s[0]+'">🔊</button></div><p class="mut">③ Đọc to từng từ 3 lần, rồi tập viết từng chữ.</p><button class="btn alt" data-go="write">✍ Luyện viết chữ</button>'}
+ h+='<p><button class="btn jade" data-act="done">✔ Hoàn thành bài hôm nay</button></p></div>';
+ return h;
+}
+function vRoad(){
+ var cur=nextIdx(),curPh=cur<0?4:LESSONS[cur].ph,h='<div class="card"><h2>Lộ trình 2 năm</h2><p class="mut">Nguyên tắc: <b>15–20 phút mỗi ngày</b> hiệu quả hơn 2 giờ mỗi cuối tuần. Mỗi buổi: 5 phút ôn thẻ → 5 phút học bài mới → 5 phút nghe, đọc to, viết. Mỗi tuần dành 1 ngày chỉ ôn tổng hợp, không học mới.</p></div>';
+ PHASES.forEach(function(p){var ls=[];LESSONS.forEach(function(l,i){if(l.ph===p.id)ls.push(i)});
+  h+='<div class="ph '+(p.id<curPh?'done':p.id===curPh?'on':'')+'"><h3 style="margin-top:0">'+p.n+' <span class="chip">'+p.d+'</span></h3><p class="mut">Mục tiêu: '+p.g+'</p>';
+  h+=ls.length?'<div class="grid">'+ls.map(function(i){return '<button class="dot '+(S.done.indexOf(i)>=0?'d':i===cur?'n':'')+'" data-l="'+i+'" title="'+LESSONS[i].t+'">'+(i+1)+'</button>'}).join('')+'</div>':'<p class="mut">🔒 Nội dung sẽ được bổ sung.</p>';
+  h+='</div>'});
+ return h;
+}
+var q=[],qi=0,flip=false,mode='read',wi=0,wc=null,wch=[];
+function vRev(){
+ if(!q.length||qi>=q.length){q=dueCards();qi=0;flip=false;if(!q.length)return '<div class="card"><h2>Không có thẻ cần ôn 🎉</h2><p class="mut">Hoàn thành bài mới để thêm thẻ vào bộ ôn tập.</p></div>'}
+ var k=q[qi],c=S.cards[k];
+ return '<div class="card"><p class="mut">Thẻ '+(qi+1)+'/'+q.length+'</p><div class="fc" data-act="flip"><div>'+(mode==='listen'&&!flip?'<div class="h">🔊</div>':'<div class="h han">'+k+'</div>')+(flip?'<div class="p">'+c.p+'</div><p>'+c.m+'</p>':'<p class="mut">Chạm để lật</p>')+'</div></div><div class="row"><button class="spk" data-s="'+k+'" aria-label="Nghe">🔊</button><button class="btn alt" data-act="mode">'+(mode==='listen'?'Chế độ: Nghe':'Chế độ: Đọc')+'</button></div></div>'+(flip?'<div class="row"><button class="btn alt" data-act="g0">Quên</button><button class="btn" data-act="g1">Nhớ</button><button class="btn jade" data-act="g2">Dễ</button></div>':'');
+}
+function vWrite(){
+ wch=[];Object.keys(S.cards).forEach(function(k){k.split('').forEach(function(c){if(wch.indexOf(c)<0&&/[\u4e00-\u9fff]/.test(c))wch.push(c)})});
+ if(!wch.length)return '<div class="card"><h2>Luyện viết</h2><p class="mut">Hoàn thành bài từ vựng đầu tiên để mở khóa các chữ cần luyện.</p></div>';
+ if(wi>=wch.length)wi=0;var ch=wch[wi],w=Object.keys(S.cards).filter(function(k){return k.indexOf(ch)>=0})[0],c=S.cards[w];
+ return '<div class="card" style="text-align:center"><h2>Luyện viết</h2><p class="mut">Chữ '+(wi+1)+'/'+wch.length+' · trong từ <span class="han">'+w+'</span> ('+c.p+': '+c.m+')</p><div id="hw" style="margin:10px auto;width:260px;height:260px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)"></div><div class="row" style="justify-content:center"><button class="btn alt" data-act="wanim">▶ Xem nét</button><button class="btn jade" data-act="wquiz">✍ Tự viết</button><button class="btn alt" data-act="wnext">Chữ khác →</button></div><p class="mut">Cách học: xem 1 lần, rồi tự viết không nhìn mẫu. Sai nét 2 lần sẽ có gợi ý.</p></div>';
+}
+function initWriter(){var el=document.getElementById('hw');if(!el)return;if(!window.HanziWriter){el.innerHTML='<p class="mut" style="padding:20px">Không tải được thư viện nét chữ (cần mạng).</p>';return}
+ wc=HanziWriter.create(el,wch[wi],{width:260,height:260,padding:15,strokeColor:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222',radicalColor:'#c8302b',outlineColor:'#bbb',showHintAfterMisses:2,highlightOnComplete:true,drawingWidth:12});wc.animateCharacter()}
+var FB={auth:null,db:null,user:null};
+function vSet(){
+ var cfg=localStorage.getItem('hoctrung.fb')||'';
+ return '<div class="card"><h2>Đồng bộ Firebase</h2><p class="mut">Tiến trình lưu trên máy, và tự đồng bộ lên Firestore khi bạn đăng nhập Google. '+(FB.user?'<b>Đã đăng nhập: '+FB.user.email+'</b>':'Chưa đăng nhập.')+'</p><div class="row">'+(FB.user?'<button class="btn alt" data-act="out">Đăng xuất</button><button class="btn" data-act="sync">Đồng bộ ngay</button>':'<button class="btn" data-act="in">Đăng nhập Google</button>')+'</div></div>'+
+ '<div class="card"><h3 style="margin-top:0">Cấu hình Firebase</h3><p class="mut">Dán đối tượng firebaseConfig dạng JSON (Firebase Console → Project settings → Web app). Cần bật Authentication (Google) và Firestore, và trang phải chạy trên tên miền đã được cấp phép (không phải file://).</p><textarea id="cfg" placeholder=\'{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}\'>'+cfg+'</textarea><p><button class="btn alt" data-act="cfg">Lưu cấu hình</button></p><p class="mut" id="msg"></p></div>'+
+ '<div class="card"><h3 style="margin-top:0">Quy tắc Firestore gợi ý</h3><textarea readonly style="min-height:90px">match /users/{uid} {\n  allow read, write: if request.auth != null && request.auth.uid == uid;\n}</textarea></div>';
+}
+/* ===== 4. SỰ KIỆN ===== */
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,[data-act]');if(!t)return;
+ if(t.classList.contains('tab')){view=t.dataset.v;return render()}
+ if(t.dataset.go){view=t.dataset.go;q=[];return render()}
+ if(t.dataset.l!==undefined){var i=+t.dataset.l;if(i===nextIdx()){view='today';render()}return}
+ var a=t.dataset.act;
+ if(a==='done'){var i=nextIdx(),L=LESSONS[i];S.done.push(i);(L.w||[]).forEach(function(w){if(!S.cards[w[0]])S.cards[w[0]]={p:w[1],m:w[2],box:0,due:today()}});mark();save();render();toast('Làm tốt lắm! +'+(L.w?L.w.length:0)+' thẻ mới')}
+ else if(a==='mode'){mode=mode==='listen'?'read':'listen';render()}
+ else if(a==='wanim'){wc.animateCharacter()}
+ else if(a==='wquiz'){wc.quiz({onComplete:function(){mark();save();document.getElementById('sk').textContent=streak();toast('Đúng thứ tự nét! ✔')}})}
+ else if(a==='wnext'){wi++;render()}
+ else if(a==='flip'){flip=!flip;render()}
+ else if(a&&a[0]==='g'){var g=+a[1],c=S.cards[q[qi]];c.box=g===0?0:Math.min(IV.length-1,c.box+g);c.due=addDays(today(),g===0?0:IV[c.box]);if(g===0)q.push(q[qi]);mark();save();qi++;flip=false;render()}
+ else if(a==='cfg'){try{JSON.parse(document.getElementById('cfg').value);localStorage.setItem('hoctrung.fb',document.getElementById('cfg').value);initFB();render();toast('Đã lưu')}catch(x){document.getElementById('msg').textContent='JSON không hợp lệ'}}
+ else if(a==='in'){if(!FB.auth)return toast('Hãy lưu cấu hình Firebase trước');FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(x){toast(x.message)})}
+ else if(a==='out'){FB.auth.signOut()}
+ else if(a==='sync'){pull().then(function(){toast('Đã đồng bộ')})}
+ else if(t.dataset.s){speak(t.dataset.s)}
+});
+function toast(m){var d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:9;max-width:90vw';document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
+/* ===== 5. FIREBASE ===== */
+var timer;
+function initFB(){
+ try{var c=JSON.parse(localStorage.getItem('hoctrung.fb'));if(!c)return;if(!firebase.apps.length)firebase.initializeApp(c);
+  FB.auth=firebase.auth();FB.db=firebase.firestore();
+  FB.auth.onAuthStateChanged(function(u){FB.user=u;if(u)pull();else render()})}catch(e){}
+}
+function ref(){return FB.db.collection('users').doc(FB.user.uid)}
+function push(){if(!FB.user)return;clearTimeout(timer);timer=setTimeout(function(){ref().set({state:JSON.stringify(S),updatedAt:S.updatedAt}).catch(function(){})},1200)}
+function pull(){return ref().get().then(function(d){
+ if(d.exists&&d.data().updatedAt>S.updatedAt){var r=JSON.parse(d.data().state);S=r;localStorage.setItem(KEY,JSON.stringify(S))}
+ else if(S.updatedAt)ref().set({state:JSON.stringify(S),updatedAt:S.updatedAt});
+ render()}).catch(function(e){toast('Lỗi đồng bộ: '+e.message)})}
+initFB();render();
+</script></body></html>
